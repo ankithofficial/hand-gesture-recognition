@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hand Gesture Recognition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🖐️ Hand Gesture Recognition</h1>
+            <p class="subtitle">Real-time gesture detection using MediaPipe</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Video Container -->
+            <div class="video-container">
+                <!-- Video Panel -->
+                <div class="video-panel">
+                    <!-- Hidden video element for webcam capture -->
+                    <video id="webcam" autoplay playsinline></video>
+                    
+                    <!-- Canvas for drawing landmarks -->
+                    <canvas id="canvas"></canvas>
+                    
+                    <!-- Gesture Overlay -->
+                    <div class="gesture-overlay" id="gestureOverlay">
+                        <span class="gesture-text" id="gestureText">No Hand Detected</span>
+                    </div>
+                    
+                    <!-- FPS Counter -->
+                    <div class="fps-counter" id="fpsCounter">
+                        <span>FPS: </span><span id="fpsValue">0</span>
+                    </div>
+                    
+                    <!-- Camera Status -->
+                    <div class="camera-status" id="cameraStatus">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Camera OFF</span>
+                    </div>
+                    
+                    <!-- Loading Overlay -->
+                    <div class="loading-overlay" id="loadingOverlay">
+                        <div class="spinner"></div>
+                        <p>Initializing camera...</p>
+                    </div>
+                    
+                    <!-- Error Overlay -->
+                    <div class="error-overlay" id="errorOverlay">
+                        <div class="error-icon">⚠️</div>
+                        <p class="error-message" id="errorMessage">Camera access denied</p>
+                        <button class="btn btn-retry" id="retryBtn">Retry</button>
+                    </div>
+                </div>
+                
+                <!-- Camera Selection -->
+                <div class="camera-selector">
+                    <label for="cameraSelect">Select Camera:</label>
+                    <select id="cameraSelect" class="camera-dropdown">
+                        <option value="">Loading cameras...</option>
+                    </select>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="btn btn-primary" id="startBtn">
+                        <span class="btn-icon">▶️</span>
+                        <span>Start Camera</span>
+                    </button>
+                    <button class="btn btn-secondary" id="stopBtn" disabled>
+                        <span class="btn-icon">⏹️</span>
+                        <span>Stop Camera</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Info Panel -->
+            <div class="info-panel">
+                <h2>Supported Gestures</h2>
+                <div class="gesture-grid">
+                    <div class="gesture-card">
+                        <span class="gesture-emoji">👍</span>
+                        <span class="gesture-name">Thumbs Up</span>
+                    </div>
+                    <div class="gesture-card">
+                        <span class="gesture-emoji">✌️</span>
+                        <span class="gesture-name">Peace</span>
+                    </div>
+                    <div class="gesture-card">
+                        <span class="gesture-emoji">🖐️</span>
+                        <span class="gesture-name">Open Palm</span>
+                    </div>
+                    <div class="gesture-card">
+                        <span class="gesture-emoji">✊</span>
+                        <span class="gesture-name">Fist</span>
+                    </div>
+                    <div class="gesture-card">
+                        <span class="gesture-emoji">👌</span>
+                        <span class="gesture-name">OK</span>
+                    </div>
+                </div>
+                
+                <!-- Finger States -->
+                <div class="finger-states" id="fingerStates">
+                    <h3>Finger States</h3>
+                    <div class="finger-indicators">
+                        <div class="finger-indicator" id="thumbIndicator">
+                            <span class="finger-name">Thumb</span>
+                            <span class="finger-status">-</span>
+                        </div>
+                        <div class="finger-indicator" id="indexIndicator">
+                            <span class="finger-name">Index</span>
+                            <span class="finger-status">-</span>
+                        </div>
+                        <div class="finger-indicator" id="middleIndicator">
+                            <span class="finger-name">Middle</span>
+                            <span class="finger-status">-</span>
+                        </div>
+                        <div class="finger-indicator" id="ringIndicator">
+                            <span class="finger-name">Ring</span>
+                            <span class="finger-status">-</span>
+                        </div>
+                        <div class="finger-indicator" id="pinkyIndicator">
+                            <span class="finger-name">Pinky</span>
+                            <span class="finger-status">-</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Connection Status -->
+                <div class="connection-status" id="connectionStatus">
+                    <span class="connection-dot disconnected"></span>
+                    <span>WebSocket: Disconnected</span>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with FastAPI, MediaPipe & WebSockets</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
